@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    overflow: hidden;
+}
+
+/* Floating Balls */
+.ball {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: float 15s infinite ease-in-out;
+}
+
+.ball:nth-child(1) {
+    width: 200px;
+    height: 200px;
+    background: #00c6ff;
+    top: 10%;
+    left: 15%;
+}
+
+.ball:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    background: #ff4b2b;
+    bottom: 10%;
+    right: 20%;
+    animation-duration: 18s;
+}
+
+.ball:nth-child(3) {
+    width: 120px;
+    height: 120px;
+    background: #00ff87;
+    top: 60%;
+    left: 70%;
+    animation-duration: 20s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-40px) translateX(30px); }
+    100% { transform: translateY(0) translateX(0); }
+}
+
+/* Glass Login Card */
+.login-container {
+    position: relative;
+    z-index: 10;
+    width: 350px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    color: white;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 15px;
+}
+
+.input-group input::placeholder {
+    color: #ddd;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00c6ff;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ball"></div>
+<div class="ball"></div>
+<div class="ball"></div>
+
+<div class="login-container">
+    <h2>LOGIN</h2>
+    <div class="input-group">
+        <input type="text" placeholder="Username">
+    </div>
+    <div class="input-group">
+        <input type="password" placeholder="Password">
+    </div>
+    <button>Sign In</button>
+    <div class="footer-text">
+        Stay focused. Stay powerful.
+    </div>
+</div>
+
+</body>
+</html>
